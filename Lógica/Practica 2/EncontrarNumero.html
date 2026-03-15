@@ -1,0 +1,76 @@
+<html>
+<body>
+
+    <script>
+    // var entrada = [9, 1, 5, 2, 3, 6, 7, 8];
+
+    // //SECUENCIA DE numeros
+    // function generarNumeros(n) {
+    //     var numeros = [];
+    //     for (var i = 1; i <= n; i++) {
+    //         numeros.push(i);
+    //     }
+    //     return numeros;
+    // }
+
+    // var numeros = generarNumeros(entrada.length + 1); // Generar la secuencia de números hasta el número de términos necesario
+    // console.log("Secuencia de números: " + numeros.join(", "));
+    // console.log("Entrada de números: " + entrada.join(", "));
+
+
+    // function encontrarNumero(entrada) {
+    //     for (var i = 0; i < numeros.length; i++) {
+    //         var encontrado = false; // Variable para verificar si el número está en la entrada
+    //         for (var j = 0; j < entrada.length; j++) {
+
+    //             if (entrada[j] === numeros[i]) {
+    //                 encontrado = true;
+    //                 console.log("Número " + numeros[i] + " encontrado en la pasada: "+ (j+1));
+    //                 break; // Si el número está en la secuencia de numeros, salir del bucle
+    //             }
+    //             else {
+    //                 console.log("Número " + numeros[i] + " no encontrado en la pasada: "+ (j+1));
+    //             }
+    //         }
+
+    //         if (!encontrado) {
+    //             return numeros[i]; // Si el número no se encuentra en la entrada, retornar ese número
+    //         }
+           
+    //     }
+
+    //     return null; // Si no se encuentra ningún número faltante, retornar null
+    // }
+
+    // var resultado = encontrarNumero(entrada);
+    // console.log("El primer número faltante es: " + resultado);
+    </script>
+
+
+<script>
+    var entrada = [9, 1, 5, 2, 3, 6, 7, 8];
+    var suma1 = 0;
+
+    function generarNumeros(n) {
+        var numeros = [];
+        for (var i = 1; i <= n; i++) {
+            numeros.push(i);
+        }
+        return numeros;
+    }
+
+    var numeros = generarNumeros(entrada.length + 1); // Generar la secuencia de números hasta el número de términos necesario
+    var suma2 = 0;
+    for (var i = 0; i < entrada.length; i++) {
+        suma1 += entrada[i] || 0; // Sumar el número de la entrada o 0 si no existe
+    }
+    for (var j = 0; j < numeros.length; j++) {
+        suma2 += numeros[j] || 0; // Sumar el número de la secuencia de números o 0 si no existe
+    }
+
+    var numeroFaltante = suma2 - suma1; // Calcular el número faltante restando la suma de la entrada de la suma total
+    console.log("El número faltante es: " + numeroFaltante);
+    
+</script>
+</body>
+</html>
